@@ -1,0 +1,24 @@
+name: Build Fly Brain mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest   # latest Geode release (v6 for GD 2.2091). Use "nightly" if you need the newest commit.
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fly-brain-mod
+          path: ${{ steps.build.outputs.build-output }}
